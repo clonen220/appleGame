@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    color: #e74c3c;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.score-board span {
+    font-size: 1.5em;
+    color: #fff;
+    margin-left: 10px;
+}
+
+.instructions {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.game-area {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    padding: 20px;
+    background: linear-gradient(to bottom, #f5f5f5 0%, #e8e8e8 100%);
+    border-radius: 15px;
+    border: 3px solid #ddd;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.apple-card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.apple-card::before {
+    content: '🍎';
+    font-size: 2.5em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.apple-card .number {
+    font-size: 2em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    position: relative;
+}
+
+/* 호버 효과 */
+.apple-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    border-color: #ffd700;
+}
+
+/* 선택된 상태 */
+.apple-card.selected {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    border-color: #ff6b6b;
+    border-width: 4px;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    animation: pulse 0.5s ease-in-out;
+}
+
+/* 매칭 성공 상태 */
+.apple-card.matched {
+    background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+    border-color: #2f9e44;
+    animation: matchSuccess 0.6s ease-in-out;
+    pointer-events: none;
+}
+
+/* 매칭 실패 상태 */
+.apple-card.mismatch {
+    background: linear-gradient(135deg, #ff8787 0%, #ff6b6b 100%);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* 애니메이션 */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes matchSuccess {
+    0% {
+        transform: scale(1.1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.selected-info {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.selected-info p {
+    margin: 5px 0;
+}
+
+.selected-info #selectedNumbers {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 900px) {
+    .game-area {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+        padding: 10px;
+    }
+    
+    .apple-card .number {
+        font-size: 1.5em;
+    }
+    
+    .apple-card::before {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .game-area {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 3px;
+        padding: 8px;
+    }
+    
+    .apple-card .number {
+        font-size: 1.2em;
+    }
+    
+    .apple-card::before {
+        font-size: 1.5em;
+    }
+}
+
+/* 종료 버튼 컬러(기존 btn 그라데이션 유지하면서 톤만 변경하고 싶으면 여기만 조절) */
+.btn-exit {
+    background: linear-gradient(135deg, #ff6b6b 0%, #e03131 100%);
+  }
+  
+  /* 모달 */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 9999;
+  }
+  
+  .modal-overlay.hidden {
+    display: none;
+  }
+  
+  .modal {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    text-align: center;
+  }
+  
+  .modal h2 {
+    margin-bottom: 10px;
+    color: #e03131;
+  }
+  
+  .modal p {
+    margin: 8px 0;
+    color: #333;
+  }
+  
+  .modal-sub {
+    font-size: 0.95em;
+    color: #666;
+  }
+  
+  .modal-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  
+  .btn-ghost {
+    background: #f1f3f5;
+    color: #333;
+  }
+  
+  /* 종료 상태(게임 비활성화) */
+  .game-ended .apple-card {
+    pointer-events: none;
+    filter: grayscale(0.5);
+    opacity: 0.75;
+  }
+  
+  .game-ended .instructions p::after {
+    content: " (종료됨)";
+    color: #e03131;
+    font-weight: bold;
+  }
+  
